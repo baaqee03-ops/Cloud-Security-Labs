@@ -1,0 +1,25 @@
+
+{
+  "Records": [
+    {
+      "eventTime": "2026-12-21T10:00:00Z",
+      "eventName": "AttachUserPolicy",
+      "sourceIPAddress": "192.0.2.10"
+    },
+    {
+      "eventTime": "2026-12-21T10:05:00Z",
+      "eventName": "CreateAccessKey",
+      "sourceIPAddress": "198.51.100.25"
+    },
+    {
+      "eventTime": "2026-12-21T10:10:00Z",
+      "eventName": "StopLogging",
+      "sourceIPAddress": "203.0.113.50"
+    },
+    {
+      "eventTime": "2026-12-21T10:15:00Z",
+      "eventName": "ListUsers",
+      "sourceIPAddress": "192.0.2.20"
+    }
+  ]
+}
