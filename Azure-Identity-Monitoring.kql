@@ -1,0 +1,24 @@
+
+// Microsoft Entra ID audit monitoring
+// Monitor potentially sensitive directory changes
+
+AuditLogs
+| where TimeGenerated > ago(7d)
+| where OperationName in~ (
+    "Add member to role",
+    "Add member to group",
+    "Reset user password",
+    "Update user",
+    "Add service principal"
+)
+| where Result =~ "success"
+| extend InitiatedByUser =
+    tostring(InitiatedBy.user.userPrincipalName)
+| extend Target =
+    tostring(TargetResources[0].displayName)
+| project TimeGenerated,
+    OperationName,
+    InitiatedByUser,
+    Target,
+    Result
+| order by TimeGenerated desc
